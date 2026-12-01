@@ -48,7 +48,7 @@ function cade_o_grupo_run($att){
 
 		<td width="15%" align="left" style="background: #03457e;color: #FFF;">
 
-<span id="elemEstado"><input type="search" id="estado" name="estado" list="state_list" placeholder="Digite o estado" style="width: 250px;background: #fff;color: #000;font-size: 15px;" /><datalist id="state_list" style="height:5.1em;overflow:hidden"><option>Buscar por geolocalização</option><option value="Acre">Acre</option><option value="Alagoas">Alagoas</option><option value="Amapá">Amapa</option><option value="Amazonas">Amazonas</option><option value="Bahia">Bahia</option><option value="Ceará">Ceara</option><option value="Distrito Federal">Distrito Federal</option><option value="Espírito Santo">Espirito Santo</option><option value="Goiás">Goias</option><option value="MS">MS</option><option value="Maranhão">Maranhão</option><option value="Mato Grosso">Mato Grosso</option><option value="Mato Grosso do Sul">Mato Grosso do Sul</option><option value="Minas Gerais">Minas Gerais</option><option value="Paraná">Parana</option><option value="Paraíba">Paraiba</option><option value="Pará">Pará</option><option value="Pernambuco">Pernambuco</option><option value="Piauí">Piaui</option><option value="Pára">Para</option><option value="Rio Grande do Norte">Rio Grande do Norte</option><option value="Rio Grande do Sul">Rio Grande do Sul</option><option value="Rio de Janeiro">Rio de Janeiro</option><option value="Rondônia">Rondonia</option><option value="Roraima">Roraima</option><option value="Santa Catarina">Santa Catarina</option><option value="Sergipe">Sergipe</option><option value="São Paulo">Sao Paulo</option></datalist></span></td></tr>
+<span id="elemEstado"><input type="search" id="estado" name="estado" list="state_list" placeholder="Digite o estado" style="width: 250px;background: #fff;color: #000;font-size: 15px;" /><datalist id="state_list" style="height:5.1em;overflow:hidden"><option>Buscar por geolocalização</option><option value="Acre">Acre</option><option value="Alagoas">Alagoas</option><option value="Amapá">Amapa</option><option value="Amazonas">Amazonas</option><option value="Bahia">Bahia</option><option value="Ceará">Ceara</option><option value="Distrito Federal">Distrito Federal</option><option value="Espírito Santo">Espirito Santo</option><option value="Goiás">Goias</option><option value="MS">MS</option><option value="Maranhão">Maranhão</option><option value="Mato Grosso">Mato Grosso</option><option value="Mato Grosso do Sul">Mato Grosso do Sul</option><option value="Minas Gerais">Minas Gerais</option><option value="Paraná">Parana</option><option value="Paraíba">Paraiba</option><option value="Pará">Pará</option><option value="Pernambuco">Pernambuco</option><option value="Piauí">Piaui</option><option value="Pára">Para</option><option value="Rio Grande do Norte">Rio Grande do Norte</option><option value="Rio Grande do Sul">Rio Grande do Sul</option><option value="Rio de Janeiro">Rio de Janeiro</option><option value="Rondônia">Rondonia</option><option value="Roraima">Roraima</option><option value="Santa Catarina">Santa Catarina</option><option value="Sergipe">Sergipe</option><option value="São Paulo">Sao Paulo</option><option value="Tocantins">Tocantins</option></datalist></span></td></tr>
 
 	<tr style="<?php echo $dispFiltLocal ?>">
 
@@ -502,17 +502,17 @@ function getEstruturaGrupos(){
 
 	if(isset($_GET['long'])){
 
-		$lat = $_GET['lat'];
+		$lat = (float) $_GET['lat'];
 
-		$long = $_GET['long'];
+		$long = (float) $_GET['long'];
 
-		$rangekm = $_GET['rangekm'];
+		$rangekm = max(1, min(100, (int) $_GET['rangekm'])); // raio em km, como no slider (1 a 100)
 
 		
 
 
 
-		$uri = "https://bmlt.na.org.br/ativo/main_server/client_interface/json/?switcher=GetSearchResults&get_used_formats&lang_enum=pt&data_field_key=location_postal_code_1,location_nation,duration_time,start_time,time_zone,weekday_tinyint,service_body_bigint,location_province,location_municipality,location_street,location_info,formats,format_shared_id_list,comments,location_sub_province,worldid_mixed,root_server_uri,id_bigint,venue_type,meeting_name,location_text,location_neighborhood,virtual_meeting_additional_info,virtual_meeting_link,phone_meeting_number,latitude,longitude,contact_name_1,contact_phone_1,contact_email_1,contact_name_2,contact_phone_2,contact_email_2&venue_types=-2%20&formats=-60%20&formats=-77%20&formats=-78%20&formats=-79%20&formats=-80%20&formats=-81%20&formats=-82%20&formats=-83&lat_val=".$lat."&long_val=-".$long."&geo_width_km=-".$rangekm."&lat_val=".$lat."&long_val=".$long."&geo_width_km=-".$rangekm."&sort_keys=start_time&callback=jsonp_1651544975499_18261";
+		$uri = "https://bmlt.na.org.br/ativo/main_server/client_interface/json/?switcher=GetSearchResults&get_used_formats&lang_enum=pt&data_field_key=location_postal_code_1,location_nation,duration_time,start_time,time_zone,weekday_tinyint,service_body_bigint,location_province,location_municipality,location_street,location_info,formats,format_shared_id_list,comments,location_sub_province,worldid_mixed,root_server_uri,id_bigint,venue_type,meeting_name,location_text,location_neighborhood,virtual_meeting_additional_info,virtual_meeting_link,phone_meeting_number,latitude,longitude,contact_name_1,contact_phone_1,contact_email_1,contact_name_2,contact_phone_2,contact_email_2&venue_types=-2%20&formats=-60%20&formats=-77%20&formats=-78%20&formats=-79%20&formats=-80%20&formats=-81%20&formats=-82%20&formats=-83&lat_val=".$lat."&long_val=".$long."&geo_width_km=".$rangekm."&sort_keys=start_time&callback=jsonp_1651544975499_18261";
 
 		
 
